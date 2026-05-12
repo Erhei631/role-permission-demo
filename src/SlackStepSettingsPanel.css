@@ -1,0 +1,411 @@
+.slack-step-panel {
+  width: 380px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--white, #fff);
+  border: 1px solid var(--border, #edeef3);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.slack-step-panel--floating {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: 380px;
+  z-index: 10;
+  max-height: none;
+  box-shadow: 0 12px 40px rgba(7, 10, 13, 0.14);
+}
+
+.slack-step-panel--hidden {
+  display: none;
+  pointer-events: none;
+}
+
+.slack-step-panel__title {
+  margin: 0;
+  padding: 20px 20px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--text, #070a0d);
+  border-bottom: 1px solid var(--border, #edeef3);
+  flex-shrink: 0;
+}
+
+.slack-step-panel__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 16px 16px;
+  background-color: #fff;
+}
+
+.slack-step-panel__section {
+  margin-top: 8px;
+}
+
+.slack-step-panel__section:first-child {
+  margin-top: 0;
+}
+
+.slack-step-panel__section-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  color: var(--text, #070a0d);
+}
+
+.slack-step-panel__section-head:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.slack-step-panel__section-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.slack-step-panel__chevron {
+  color: #86909c;
+  transition: transform 0.2s ease;
+}
+
+.slack-step-panel__chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.slack-step-panel__section-body {
+  padding: 4px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.slack-step-panel__section-body--rules {
+  padding-top: 8px;
+  gap: 12px;
+}
+
+.slack-step-rule-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slack-step-rule-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px 36px 14px 12px;
+  background: #f4f6fb;
+  border: 1px solid #e8eaf0;
+  border-radius: 10px;
+}
+
+.slack-step-rule-card__remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #e8eaef;
+  color: #86909c;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slack-step-rule-card__remove:hover {
+  background: #dde0e6;
+  color: #4e5969;
+}
+
+.slack-step-rule-card__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.slack-step-rule-card__field--control > .slack-step-panel__select,
+.slack-step-rule-card__field--control > .slack-step-multiselect {
+  width: 100%;
+}
+
+.slack-step-rule-card__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #4e5969;
+  line-height: 16px;
+}
+
+.slack-step-multiselect {
+  width: 100%;
+  min-width: 0;
+}
+
+.slack-step-multiselect__trigger {
+  width: 100%;
+  height: 36px;
+  padding: 0 32px 0 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--border, #edeef3);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  text-align: left;
+  color: var(--text, #070a0d);
+  background-color: var(--white, #fff);
+  cursor: pointer;
+  position: relative;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386909c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.slack-step-multiselect__trigger:focus {
+  outline: none;
+  border-color: #b8ebdf;
+  box-shadow: 0 0 0 2px rgba(25, 226, 176, 0.2);
+}
+
+.slack-step-multiselect__value {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+  color: #070a0d;
+}
+
+.slack-step-multiselect__value--placeholder {
+  color: #c0c4cc;
+}
+
+.slack-step-multiselect__menu {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 6px 0;
+  border: 1px solid var(--border, #edeef3);
+  border-radius: 8px;
+  background: var(--white, #fff);
+  box-shadow: 0 8px 24px rgba(7, 10, 13, 0.12);
+}
+
+.slack-step-multiselect__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #070a0d;
+  cursor: pointer;
+}
+
+.slack-step-multiselect__option:hover {
+  background: #f4f6fb;
+}
+
+.slack-step-multiselect__checkbox {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  accent-color: var(--accent, #19e2b0);
+}
+
+.slack-step-rule-junction {
+  display: flex;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.slack-step-rule-junction__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: 1px solid var(--border, #edeef3);
+  border-radius: 999px;
+  background: var(--white, #fff);
+  font-size: 12px;
+  font-weight: 600;
+  color: #4e5969;
+  text-transform: lowercase;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.slack-step-rule-junction__btn:hover {
+  background: #f7f8fa;
+  border-color: #d8dbe6;
+}
+
+.slack-step-panel__select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--border, #edeef3);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text, #070a0d);
+  background: var(--white, #fff);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386909c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.slack-step-panel__select:focus {
+  outline: none;
+  border-color: #b8ebdf;
+  box-shadow: 0 0 0 2px rgba(25, 226, 176, 0.2);
+}
+
+.slack-step-panel__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slack-step-panel__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary, #4e5969);
+  line-height: 18px;
+}
+
+.slack-step-panel__input {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border, #edeef3);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text, #070a0d);
+  background: var(--white, #fff);
+}
+
+.slack-step-panel__input::placeholder {
+  color: #c0c4cc;
+}
+
+.slack-step-panel__input:focus {
+  outline: none;
+  border-color: #b8ebdf;
+  box-shadow: 0 0 0 2px rgba(25, 226, 176, 0.2);
+}
+
+.slack-step-panel__add-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text, #070a0d);
+  cursor: pointer;
+}
+
+.slack-step-panel__add-new:hover .slack-step-panel__add-icon {
+  filter: brightness(0.92);
+}
+
+.slack-step-panel__add-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent, #19e2b0);
+  color: rgba(7, 10, 13, 1);
+  vertical-align: middle;
+}
+
+.slack-step-panel__add-icon svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.slack-step-panel__footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border, #edeef3);
+  background: var(--white, #fff);
+}
+
+.slack-step-panel__btn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border, #edeef3);
+  border-radius: 8px;
+  background: var(--white, #fff);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary, #4e5969);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.slack-step-panel__btn-reset:hover {
+  background: #f7f8fa;
+}
+
+.slack-step-panel__btn-apply {
+  height: 36px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent, #19e2b0);
+  color: rgba(7, 10, 13, 1);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.slack-step-panel__btn-apply:hover {
+  filter: brightness(0.96);
+}
+
+@media (max-width: 1024px) {
+  .slack-step-panel--floating {
+    width: min(380px, calc(100% - 24px));
+    max-width: 100%;
+  }
+}

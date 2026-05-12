@@ -1,0 +1,260 @@
+.workflow-slack-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 380px;
+  flex-shrink: 0;
+  background: var(--white, #fff);
+  border: 1px solid #edeef3;
+  border-radius: 10px;
+  padding: 12px 14px 14px;
+  box-shadow: 0 1px 2px rgba(7, 10, 13, 0.06);
+}
+
+.workflow-slack-card--selected {
+  border: 2px solid var(--accent, #19e2b0);
+}
+
+/* Hover: teal + control on the right edge (half outside the card) */
+.workflow-slack-card__add-anchor {
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.workflow-slack-card:hover .workflow-slack-card__add-anchor {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.workflow-slack-card__add-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid var(--white, #fff);
+  border-radius: 999px;
+  background: var(--accent, #19e2b0);
+  color: #070a0d;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(7, 10, 13, 0.12);
+}
+
+.workflow-slack-card__add-step:hover {
+  filter: brightness(1.05);
+}
+
+.workflow-slack-card__add-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #070a0d;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  z-index: 3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.workflow-slack-card__add-step:hover ~ .workflow-slack-card__add-tooltip {
+  opacity: 1;
+}
+
+.workflow-slack-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.workflow-slack-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Matches Select Step sidebar category — icon + title both driven by categoryId */
+.workflow-slack-card__category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.workflow-slack-card__category-icon-svg {
+  display: block;
+}
+
+.workflow-slack-card__category-icon--slack {
+  background: #1264a3;
+  color: #fff;
+}
+
+.workflow-slack-card__category-icon--notifications {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.workflow-slack-card__category-icon--people {
+  background: #6d28d9;
+  color: #fff;
+}
+
+.workflow-slack-card__category-icon--incident {
+  background: #c2410c;
+  color: #fff;
+}
+
+.workflow-slack-card__category-icon--context {
+  background: #0f766e;
+  color: #fff;
+}
+
+.workflow-slack-card__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--text, #070a0d);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workflow-slack-card__menu {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #9db0c2;
+  cursor: pointer;
+}
+
+.workflow-slack-card__menu:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: #4e5969;
+}
+
+.workflow-slack-card__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.workflow-slack-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  min-height: 40px;
+  background: #fff;
+  border: 1px solid #edeef3;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.workflow-slack-card__row--run-when-rules {
+  align-items: flex-start;
+}
+
+.workflow-slack-card__label {
+  color: #4e5969;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.workflow-slack-card__value {
+  color: #070a0d;
+  font-weight: 500;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 62%;
+}
+
+.workflow-slack-card__tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #edeef3;
+  color: #4e5969;
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.workflow-slack-card__run-when-value {
+  flex: 1;
+  min-width: 0;
+  color: #070a0d;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: right;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.workflow-slack-card__foot {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 16px;
+  color: #86909c;
+}
+
+.workflow-step-connector {
+  display: flex;
+  flex: 1 1 48px;
+  align-items: center;
+  min-width: 40px;
+  height: 24px;
+  align-self: center;
+}
+
+.workflow-step-connector__shaft {
+  flex: 1 1 auto;
+  align-self: center;
+  min-width: 6px;
+  height: 2px;
+  border-radius: 1px;
+  background: #9db0c2;
+  /* Line runs into the arrow so there is no visible gap */
+  margin-right: 0;
+}
+
+.workflow-step-connector__arrow {
+  flex-shrink: 0;
+  width: 12px;
+  height: 24px;
+  display: block;
+}
